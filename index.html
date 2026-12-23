@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity 5 | One Campaign, Seven Lenses</title>
+<style>
+:root{
+  --ink:#20252d;--muted:#687180;--paper:#f5f6f8;--card:#fff;
+  --accent:#176b57;--accent2:#e7f3ef;--line:#e2e6ea;
+  --shadow:0 12px 32px rgba(28,39,51,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background-color:#142b27;background-image:linear-gradient(90deg,rgba(12,27,24,.84) 0%,rgba(12,27,24,.56) 48%,rgba(12,27,24,.20) 100%),url("https://www.misslobang.my/_next/image?dpl=dpl_66cGJeKfrVkZumqzRbE3Dj4ZJZ9H&q=75&url=%2Fimages%2Fcovers%2Ftealive-apple-series-december-promo-dec-2026.jpg&w=3840");background-size:cover;background-position:center 48%;color:#fff;padding:62px 22px 58px;min-height:300px;display:flex;align-items:center}
+.wrap{max-width:1120px;margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:#a9d8c9;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.06;margin:10px 0 12px;letter-spacing:-.04em}
+header p{max-width:760px;color:#d6e6e1;margin:0;font-size:1.05rem}
+main{max-width:1120px;margin:26px auto;padding:0 18px 60px}
+.overview{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:20px}
+.panel,.content-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:22px}
+.panel h2,.content-card h2{margin:0 0 10px;font-size:1.15rem}
+.scenario{border-left:4px solid var(--accent);padding-left:15px}
+.scenario p{margin:0;color:#414a56}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.num{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;background:var(--accent2);color:var(--accent);font-weight:800;font-size:.85rem}
+.step p{margin:1px 0 0;color:#414a56}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0 12px;flex-wrap:wrap}
+.toolbar h2{margin:0;font-size:1.25rem}
+.progress-wrap{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.88rem}
+.progress{height:8px;width:130px;background:#e1e6e9;border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}
+nav{position:sticky;top:14px;padding:12px}
+nav button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:0;background:transparent;padding:11px 10px;border-radius:11px;color:#46505d;font:inherit;cursor:pointer;margin:2px 0}
+nav button:hover{background:#f1f5f3}
+nav button.active{background:var(--accent2);color:var(--accent);font-weight:750}
+nav .dot{width:25px;height:25px;border-radius:8px;background:#edf0f2;display:grid;place-items:center;font-size:.78rem;font-weight:800}
+nav button.active .dot{background:var(--accent);color:#fff}
+nav .done{margin-left:auto;color:var(--accent);font-size:.8rem}
+.content-card{padding:clamp(20px,4vw,34px);min-height:600px}
+.section{display:none}.section.active{display:block}
+.kicker{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+.section h2{font-size:clamp(1.6rem,3vw,2.15rem);letter-spacing:-.035em;margin:5px 0 8px}
+.intro{color:var(--muted);margin:0 0 22px}
+.block{border-top:1px solid var(--line);padding:19px 0}
+.block:first-of-type{border-top:0}
+.block h3{font-size:1rem;margin:0 0 9px}
+.task{background:#f7faf8;border:1px solid #e0ece7;border-radius:14px;padding:16px 18px}
+.task p{margin:0}
+ul{padding-left:21px;margin:8px 0}
+li{padding:3px 0}
+.term-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.term{background:#f0f2f4;border:1px solid #e3e7ea;border-radius:99px;padding:5px 10px;font-size:.85rem;color:#424c58}
+.question{background:#fff8e9;border:1px solid #f0dfb8;border-radius:13px;padding:15px 17px}
+.question strong{display:block;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#8a621c;margin-bottom:5px}
+label{font-weight:700;font-size:.9rem;display:block;margin:13px 0 6px}
+textarea,input[type=text]{width:100%;border:1px solid #d9dfe4;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(23,107,87,.1)}
+.checklist{display:grid;gap:9px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;color:#424c58;font-size:.94rem}
+.checkrow input{accent-color:var(--accent);margin-top:5px}
+.notes{background:#fbfbfc;border:1px dashed #cfd6dc;border-radius:13px;padding:15px}
+.notes h3{margin:0 0 4px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.secondary{background:#edf0f2;color:#38424d}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.small{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:24px}
+@media(max-width:780px){.overview{grid-template-columns:1fr}.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:8px}nav button{font-size:.82rem;padding:9px 7px}.content-card{min-height:0}}
+@media(max-width:430px){nav{grid-template-columns:1fr 1fr}.progress{width:75px}.toolbar{align-items:flex-start}}
+@media print{body{background:#fff}header{background:#fff;color:#000;padding:10px 0}header p,.eyebrow{color:#333}.layout{display:block}nav,.toolbar,.actions,.progress-wrap{display:none!important}.content-card{box-shadow:none;border:0}.section{display:block!important;page-break-after:always}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Group Activity</div>
+  <h1>One Campaign,<br>Seven Lenses</h1>
+  <p>Explore one Tealive campaign through seven different communication traditions. Each group has a different lens—and a different way of making sense of the same campaign.</p>
+ </div>
+</header>
+<main>
+ <div class="overview">
+  <section class="panel scenario">
+   <h2>The scenario</h2>
+   <p>Tealive launches a viral campaign for a new limited-edition drink. Online reactions are split—some people love the creativity, some complain about the price and sugar content, and others argue the ad stereotypes local youth culture.</p>
+  </section>
+  <section class="panel">
+   <h2>How the activity works</h2>
+   <div class="steps">
+    <div class="step"><span class="num">1</span><p>Split into <b>7 groups</b>. Each group is assigned one of Craig’s Seven Traditions.</p></div>
+    <div class="step"><span class="num">2</span><p>You have <b>30 minutes</b> to complete your group’s task, using only your assigned tradition.</p></div>
+    <div class="step"><span class="num">3</span><p>Prepare a <b>2–3-minute presentation</b> and include all required key terms.</p></div>
+   </div>
+  </section>
+ </div>
+
+ <div class="toolbar">
+  <h2>Explore the seven traditions</h2>
+  <div class="progress-wrap"><span id="progressText">0 of 7 completed</span><div class="progress"><span id="progressBar"></span></div></div>
+ </div>
+ <div class="layout">
+  <nav class="panel" aria-label="Tradition sections" id="nav">
+   <button class="active" data-target="rhetorical"><span class="dot">1</span> Rhetorical <span class="done"></span></button>
+   <button data-target="semiotic"><span class="dot">2</span> Semiotic <span class="done"></span></button>
+   <button data-target="phenomenological"><span class="dot">3</span> Phenomenological <span class="done"></span></button>
+   <button data-target="cybernetic"><span class="dot">4</span> Cybernetic <span class="done"></span></button>
+   <button data-target="sociopsychological"><span class="dot">5</span> Sociopsychological <span class="done"></span></button>
+   <button data-target="sociocultural"><span class="dot">6</span> Sociocultural <span class="done"></span></button>
+   <button data-target="critical"><span class="dot">7</span> Critical <span class="done"></span></button>
+  </nav>
+  <section class="content-card">
+   <article class="section active" id="rhetorical">
+    <div class="kicker">Tradition 01</div><h2>Rhetorical Tradition</h2>
+    <p class="intro">Focus: persuasion and the ways a message can convince an audience.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>Write a <b>60-second video script</b> and create a mock viral TikTok video on your phone convincing sceptical students to try the drink. Present your video.</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><p>Show one clear example of each persuasive appeal:</p><div class="term-list"><span class="term">Ethos · credibility</span><span class="term">Pathos · emotion</span><span class="term">Logos · logic</span></div></div>
+    <div class="block question"><strong>Discussion question</strong>Which appeal works best on university students today, and why?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our script includes a clear Ethos appeal.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our script includes a clear Pathos appeal.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our script includes a clear Logos appeal.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We are ready to present our video and answer the question.</label>
+    </div><label for="notes-r">Our script ideas / answer to the discussion question</label><textarea id="notes-r" placeholder="Write your group's ideas here..."></textarea></div>
+   </article>
+
+   <article class="section" id="semiotic">
+    <div class="kicker">Tradition 02</div><h2>Semiotic Tradition</h2>
+    <p class="intro">Focus: signs, symbols and the meanings audiences interpret from them.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>First, choose one recent Tealive post/ad (from TikTok, Instagram, or Google) to act as your campaign example. From that specific post, pull <b>5 visual or verbal symbols</b> (e.g., colours, logo, cup design, caption slang, hashtags, or background music). Present your symbols.</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><p>For each of your five signs, identify all four elements:</p><div class="term-list"><span class="term">Signifier</span><span class="term">Signified</span><span class="term">Denotation</span><span class="term">Connotation</span></div></div>
+    <div class="block question"><strong>Discussion question</strong>Where could a sign be misread by someone from a different culture?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We selected one specific recent Tealive post/ad.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We identified five visual or verbal symbols from that post.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We explained the four required elements for each sign.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We considered how cultural differences may affect interpretation.</label>
+    </div><label for="notes-s">Our five signs, interpretations and discussion answer</label><textarea id="notes-s" placeholder="Sign 1...&#10;Sign 2...&#10;Sign 3..."></textarea></div>
+   </article>
+
+   <article class="section" id="phenomenological">
+    <div class="kicker">Tradition 03</div><h2>Phenomenological Tradition</h2>
+    <p class="intro">Focus: lived experience, understanding and communication between people.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>First, write a short dialogue script between two friends who disagree about the ad—one loves it, one is annoyed by it. Then, act out your script in a <b>2–3-minute live role-play</b> in front of the class.</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><div class="term-list"><span class="term">Empathy</span><span class="term">Active listening</span><span class="term">Intersubjectivity</span></div><p class="small">No interrupting or trying to “win.” Show these qualities in both your script and performance.</p></div>
+    <div class="block question"><strong>Discussion question</strong>What changed once both sides stopped defending their own opinions?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our dialogue presents two different viewpoints.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> The characters demonstrate empathy and active listening.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> The dialogue shows intersubjectivity.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our role-play and discussion answer are ready.</label>
+    </div><label for="notes-p">Dialogue ideas / answer to the discussion question</label><textarea id="notes-p" placeholder="Write your group's ideas here..."></textarea></div>
+   </article>
+
+   <article class="section" id="cybernetic">
+    <div class="kicker">Tradition 04</div><h2>Cybernetic Tradition</h2>
+    <p class="intro">Focus: communication as a system involving messages, feedback and possible interference.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>First, choose one recent Tealive post/ad (from TikTok, Instagram, or Google) to act as your campaign example. Then, sketch a flowchart directly on the whiteboard showing how the campaign travels from <b>brand HQ → a student’s phone → back to the brand</b> (via comments, shares, or sales).</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><div class="term-list"><span class="term">Input</span><span class="term">Sender / Receiver</span><span class="term">Feedback loop</span><span class="term">Noise</span></div><p>Clearly label at least <b>3 types of Noise</b>, such as muted notifications, algorithm limits, or bad Wi-Fi.</p></div>
+    <div class="block question"><strong>Discussion question</strong>Where is the biggest communication breakdown on your board diagram, and how would you fix it?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We selected one specific recent Tealive post/ad.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our flowchart traces the message from brand HQ to a student's phone and back to the brand.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We labelled Input, Sender/Receiver and Feedback loop.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We identified at least three types of Noise.</label>
+    </div><label for="notes-c">Flowchart notes / biggest breakdown and proposed fix</label><textarea id="notes-c" placeholder="Describe the communication flow and where it breaks down..."></textarea></div>
+   </article>
+
+   <article class="section" id="sociopsychological">
+    <div class="kicker">Tradition 05</div><h2>Sociopsychological Tradition</h2>
+    <p class="intro">Focus: how communication influences attitudes and behaviour.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>Design a mini survey with <b>5 short questions</b> using a 1–5 agreement scale (e.g., “Seeing this TikTok makes me want to buy the drink”) to test if a recent Tealive post/ad campaign actually changes student behaviour. Interview <b>5 participants</b>, record the process and present in class.</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><div class="term-list"><span class="term">Independent variable</span><span class="term">Dependent variable</span><span class="term">Prediction</span></div><ul><li>Clearly state your independent variable (what you change).</li><li>Clearly state your dependent variable (what you measure).</li><li>Include a prediction of who might resist the message.</li></ul></div>
+    <div class="block question"><strong>Discussion question</strong>What psychological factor (e.g., peer pressure, skepticism) could change your result?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We prepared five short survey questions using a 1–5 agreement scale.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We interviewed five participants and recorded the process.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We identified our independent and dependent variables.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We predicted who might resist the message and considered a psychological factor.</label>
+    </div><label for="notes-sp">Survey questions / variables / prediction / discussion answer</label><textarea id="notes-sp" placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."></textarea></div>
+   </article>
+
+   <article class="section" id="sociocultural">
+    <div class="kicker">Tradition 06</div><h2>Sociocultural Tradition</h2>
+    <p class="intro">Focus: how communication creates shared meanings, social norms and identities.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>Create a live <b>“Instagram/TikTok Post” mockup</b> (on the phone) showing how a typical university student actually posts about buying the drink—including the photo/pose, caption, emojis, location tag, and <b>3 fake friend comments</b> underneath.</p></div></div>
+    <div class="block"><h3>Include these key terms</h3><div class="term-list"><span class="term">Shared meaning</span><span class="term">Social norms</span><span class="term">Identity</span></div><p class="small">Point out where these appear in the post and comment section (e.g., lepak culture, humor, status signaling).</p></div>
+    <div class="block question"><strong>Discussion question</strong>How does sharing this drink online act as a social performance rather than just a thirst-quencher?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> Our mockup includes a photo/pose, caption, emojis and location tag.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We created three fake friend comments.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We identified shared meaning, social norms and identity.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We can explain the post as a form of social performance.</label>
+    </div><label for="notes-sc">Mockup ideas / where the key terms appear / discussion answer</label><textarea id="notes-sc" placeholder="Photo/pose: ...&#10;Caption: ...&#10;Comments: ..."></textarea></div>
+   </article>
+
+   <article class="section" id="critical">
+    <div class="kicker">Tradition 07</div><h2>Critical Tradition</h2>
+    <p class="intro">Focus: power, ideology, representation and whose interests are served by a message.</p>
+    <div class="block"><h3>Your group task</h3><div class="task"><p>First, choose one recent Tealive post/ad (from TikTok, Instagram, or Google) that you deemed problematic. Then, highlight the problematic parts of the campaign (on a screenshot) to show what’s biased or excluded. Then, pitch a revised version of the ad that challenges the stereotype.</p></div></div>
+    <div class="block"><h3>Include at least two of these key terms</h3><div class="term-list"><span class="term">Ideology</span><span class="term">Hegemony</span><span class="term">Representation</span><span class="term">Marginalisation</span></div><p>Use the terms to critique class, gender, or spending habits.</p></div>
+    <div class="block question"><strong>Discussion question</strong>Who benefits most from the original narrative, and whose perspective is left out?</div>
+    <div class="block"><h3>Group preparation</h3><div class="checklist">
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We selected one recent Tealive post/ad we consider problematic.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We highlighted biased or excluded elements on a screenshot.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We used at least two required critical terms.</label>
+     <label class="checkrow"><input type="checkbox" class="taskcheck"> We developed a revised ad that challenges the stereotype.</label>
+    </div><label for="notes-cr">Our critique / revised ad idea / discussion answer</label><textarea id="notes-cr" placeholder="What is problematic? Who is represented or excluded? How would you revise the ad?"></textarea></div>
+   </article>
+   <div class="actions"><button class="btn secondary" id="prev">← Previous</button><button class="btn primary" id="next">Next tradition →</button></div>
+  </section>
+ </div>
+ <footer>Activity 5 · One Campaign, Seven Lenses</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const sections=[...document.querySelectorAll('.section')];
+let current=0;
+function update(){
+ sections.forEach((s,i)=>s.classList.toggle('active',i===current));
+ buttons.forEach((b,i)=>b.classList.toggle('active',i===current));
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').textContent=current===sections.length-1?'Back to first tradition ↺':'Next tradition →';
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{current=i;update()}));
+document.getElementById('prev').addEventListener('click',()=>{current=(current+sections.length-1)%sections.length;update()});
+document.getElementById('next').addEventListener('click',()=>{current=(current+1)%sections.length;update()});
+function progress(){
+ const checks=[...document.querySelectorAll('.taskcheck')];
+ const completed=sections.filter(s=>{const c=[...s.querySelectorAll('.taskcheck')];return c.length>0&&c.every(x=>x.checked)}).length;
+ document.getElementById('progressText').textContent=completed+' of 7 completed';
+ document.getElementById('progressBar').style.width=(completed/7*100)+'%';
+ sections.forEach((s,i)=>{const done=[...s.querySelectorAll('.taskcheck')].every(x=>x.checked);buttons[i].querySelector('.done').textContent=done?'✓':''});
+}
+document.querySelectorAll('.taskcheck').forEach(c=>c.addEventListener('change',progress));
+update();progress();
+</script>
+</body>
+</html>
